@@ -1,0 +1,45 @@
+ICONOS PARA LA EXTENSIÓN
+=========================
+
+Para que la extensión funcione correctamente, necesitas crear archivos PNG a partir del SVG proporcionado:
+
+OPCIÓN 1: Usar una herramienta online
+--------------------------------------
+1. Abre el archivo icon.svg en un navegador
+2. Haz captura de pantalla o usa una herramienta como:
+   - https://cloudconvert.com/svg-to-png
+   - https://svgtopng.com/
+   
+3. Crea tres versiones:
+   - icon16.png (16x16 píxeles)
+   - icon48.png (48x48 píxeles)
+   - icon128.png (128x128 píxeles)
+
+OPCIÓN 2: Usar Inkscape (gratis)
+---------------------------------
+1. Descarga Inkscape: https://inkscape.org/
+2. Abre icon.svg
+3. Ve a Archivo > Exportar imagen PNG
+4. Exporta en los tres tamaños mencionados
+
+OPCIÓN 3: Usar ImageMagick (línea de comandos)
+----------------------------------------------
+Si tienes ImageMagick instalado:
+
+convert icon.svg -resize 16x16 icon16.png
+convert icon.svg -resize 48x48 icon48.png
+convert icon.svg -resize 128x128 icon128.png
+
+OPCIÓN 4: Usar iconos temporales
+---------------------------------
+Para probar rápidamente, puedes crear iconos simples de colores sólidos o usar
+cualquier imagen PNG en los tamaños requeridos.
+
+IMPORTANTE: Los archivos deben llamarse exactamente:
+- icon16.png
+- icon48.png
+- icon128.png
+
+Y estar en la carpeta "icons".
+
+

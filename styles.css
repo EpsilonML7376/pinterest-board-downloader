@@ -1,0 +1,124 @@
+/* Estilos para el botón de descarga de Pinterest */
+
+.pinterest-downloader-button {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 999999;
+  
+  /* Estilo del botón */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  
+  /* Colores */
+  background: linear-gradient(135deg, #e60023 0%, #c50014 100%);
+  color: white;
+  border: none;
+  border-radius: 24px;
+  
+  /* Tipografía */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  
+  /* Efectos */
+  box-shadow: 0 4px 12px rgba(230, 0, 35, 0.4),
+              0 2px 4px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  /* Interacción */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pinterest-downloader-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(230, 0, 35, 0.5),
+              0 3px 6px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(135deg, #ff0028 0%, #d6001a 100%);
+}
+
+.pinterest-downloader-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(230, 0, 35, 0.3),
+              0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.pinterest-downloader-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Animación de carga */
+.pinterest-downloader-button.loading {
+  background: linear-gradient(135deg, #666 0%, #444 100%);
+}
+
+.pinterest-downloader-button.loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  animation: shimmer 1.5s infinite;
+  border-radius: 24px;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Icono SVG dentro del botón */
+.pinterest-downloader-button svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Responsive para pantallas pequeñas */
+@media (max-width: 768px) {
+  .pinterest-downloader-button {
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+  
+  .pinterest-downloader-button svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Animación de entrada */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pinterest-downloader-button {
+  animation: slideInUp 0.4s ease-out;
+}
+
+
